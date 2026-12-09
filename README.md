@@ -1,8 +1,8 @@
 # Fengwei Zhang
 
-I design and build database kernel features at **Oracle** in C and C++. My work focuses on change data capture, from coordinating transaction log readers across a cluster to parallelizing log decryption.
+I build database kernel features at Oracle in C and C++, focusing on CDC (change data capture) and performance.
 
-I also contribute to open-source **LLM inference** systems, with a focus on GPU memory management, caching, and decoding performance.
+I’m interested in LLM (large language model) inference and AI infrastructure, and I contribute to projects such as vLLM, SGLang, NVIDIA Dynamo, NVIDIA TensorRT-LLM, Mooncake, LMCache, llama.cpp, PyTorch, FlashAttention, and llm-d. My open-source work spans attention kernels, GPU memory management, and caching for model weights and inference state.
 
 ## Selected contributions
 
