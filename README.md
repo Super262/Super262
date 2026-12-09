@@ -1,16 +1,17 @@
-## Hi there 👋
+# Fengwei Zhang
 
-<!--
-**Super262/Super262** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+I design and build database kernel features at **Oracle** in C and C++. My work focuses on change data capture, from coordinating transaction log readers across a cluster to parallelizing log decryption.
 
-Here are some ideas to get you started:
+I also contribute to open-source **LLM inference** systems, with a focus on GPU memory management, caching, and decoding performance.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Selected contributions
+
+| Project | What I worked on |
+| --- | --- |
+| **SGLang** | Redesigned [state management for speculative decoding](https://github.com/sgl-project/sglang/pull/51216) across pipeline stages and built an [NVFP4 mixture-of-experts backend](https://github.com/sgl-project/sglang/pull/49795) for NVIDIA Blackwell GPUs. |
+| **vLLM** | Restored [native AMD paged attention](https://github.com/vllm-project/vllm/pull/70220) for mixed-precision KV caches and fixed [GPU memory budgeting](https://github.com/vllm-project/vllm/pull/68138) for CUDA Graph capture. |
+| **LMCache** | Changed [cache eviction priorities after prefetching](https://github.com/LMCache/LMCache/pull/6551) to preserve reusable prompt prefixes under memory pressure. |
+| **TensorRT-LLM** | Fixed [sampling and context logits](https://github.com/NVIDIA/TensorRT-LLM/pull/22742) when replaying cached prefixes in a batch. |
+| **NVIDIA Dynamo** | Built [model weight caching in Rust](https://github.com/ai-dynamo/dynamo/pull/19358) so new processes could reuse streamed weights after the streaming service shut down. |
+
+[All pull requests](https://github.com/issues?q=is%3Apr%20author%3ASuper262) · [LinkedIn](https://www.linkedin.com/in/fengweiz/)
