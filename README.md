@@ -14,4 +14,4 @@ I’m interested in LLM (large language model) inference and AI infrastructure, 
 | **TensorRT-LLM** | Fixed [sampling and context logits](https://github.com/NVIDIA/TensorRT-LLM/pull/22742) when replaying cached prefixes in a batch. |
 | **NVIDIA Dynamo** | Built [model weight caching in Rust](https://github.com/ai-dynamo/dynamo/pull/19358) so new processes could reuse streamed weights after the streaming service shut down. |
 
-[All pull requests](https://github.com/issues?q=is%3Apr%20author%3ASuper262) · [LinkedIn](https://www.linkedin.com/in/fengweiz/)
+[All pull requests](https://github.com/pulls/search?utf8=✓&q=author%3ASuper262+) · [LinkedIn](https://www.linkedin.com/in/fengweiz/)
