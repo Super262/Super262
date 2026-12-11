@@ -11,7 +11,7 @@ I also contribute to LLM (large language model) inference and AI infrastructure,
 - **vLLM · AMD paged attention.** Reused the native AMD paged attention kernel to speed up decode for mixed BF16/FP8 KV (key-value) cache pages written by Triton. Median decode time fell from 65.69 to 4.12 ms/token versus upstream (Qwen2.5-7B-Instruct, one MI325X, 32K context, five single-request runs after warmup, first token excluded). [PR #70220](https://github.com/vllm-project/vllm/pull/70220)
 - **vLLM · Memory budgeting for CUDA Graph capture.** Fixed CUDA Graph out-of-memory errors by reserving FlashInfer's all-reduce workspace before KV cache sizing. Qwen3-8B passed capture and generation at a 98% GPU memory budget on four RTX PRO 6000 Blackwell GPUs. [PR #68138](https://github.com/vllm-project/vllm/pull/68138)
 - **LMCache · Prefix retention after prefetch.** Preserved reusable prompt prefixes under eviction pressure by reordering LRU (least recently used) updates after KV cache prefetch. In a two-group test, prefix coverage rose from 0% to 50% with four entries retained in both runs. [PR #6551](https://github.com/LMCache/LMCache/pull/6551)
-- **PyTorch · CUDA memory-pool propagation.** Fixed incorrect CUDA memory pool selection in lifted TorchInductor graphs by carrying the caller's pool metadata through lowering. On one RTX A6000, 23 tests passed and one multi-GPU test was skipped. [PR #207433](https://github.com/pytorch/pytorch/pull/207433)
+- **PyTorch · CUDA memory-pool propagation.** Fixed GPU allocations that went to the wrong CUDA memory pool in compiled subgraphs. Updated TorchInductor's Python lowering code to preserve the caller's pool. [PR #207433](https://github.com/pytorch/pytorch/pull/207433)
 
 ### Inference execution
 
@@ -22,7 +22,7 @@ I also contribute to LLM (large language model) inference and AI infrastructure,
 ### Model weights and cache storage
 
 - **NVIDIA Dynamo · Reuse of streamed model weights.** Published streamed ModelExpress weights to the Hugging Face cache in Rust for reuse after shutdown. Across 14 tests, fresh processes loaded default-revision snapshots with zero IPv4/IPv6 network calls. [PR #19358](https://github.com/ai-dynamo/dynamo/pull/19358)
-- **Mooncake · File offload under quota pressure.** Prevented false success reports for file-per-key offloads by protecting newly written files from quota eviction until registration completed. All 168 CPU storage backend tests passed. [PR #6238](https://github.com/kvcache-ai/Mooncake/pull/6238)
+- **Mooncake · File offload under quota pressure.** Kept files awaiting registration out of quota eviction to prevent false file-per-key offload success. [PR #6238](https://github.com/kvcache-ai/Mooncake/pull/6238)
 - **llama.cpp · Huge pages for cache saves.** Added opt-in Linux transparent huge pages to cut faults on checkpoint and prompt cache saves. Mean minor page faults per request fell from 257,743 to 4,688 (Qwen3.8-27B, one H100, 16 clients, 256 requests per setting). [PR #32758](https://github.com/ggml-org/llama.cpp/pull/32758)
 
 [All pull requests](https://github.com/search?q=is%3Apr+author%3ASuper262&type=pullrequests) · [LinkedIn](https://www.linkedin.com/in/fengweiz/)
