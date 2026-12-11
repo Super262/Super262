@@ -1,8 +1,8 @@
 # Fengwei Zhang
 
-I design and build CDC (change data capture) features in the Oracle Database kernel using C and C++. My work includes coordinating transaction log readers across Oracle RAC (Real Application Clusters) and using performance profiling to guide optimizations such as parallel decryption.
+I design and build Oracle Database kernel features in C and C++, including transaction log processing, shared metadata for CDC (change data capture) startup, and incremental feeds to Amazon Redshift. I led the design of event-driven transaction log skipping in Oracle RAC (Real Application Clusters) with 800+ tenant databases, cutting benchmark CDC lag from 30 minutes to under 10 minutes.
 
-I also contribute to LLM (large language model) inference and AI infrastructure, with a focus on GPU memory, caching, and decoding performance.
+I contribute to LLM (large language model) inference and AI infrastructure, focusing on paged attention, speculative decoding, GPU memory management, and caching for model weights and inference state.
 
 ## Selected open-source contributions
 
