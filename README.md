@@ -6,11 +6,13 @@ I design and build CDC (change data capture) features in C and C++ for Oracle Da
 
 I led the design of event-driven transaction log skipping to reduce interference between tenants in Oracle RAC (Real Application Clusters) environments with 800+ tenant databases. In benchmarks, CDC lag fell from 30 minutes to under 10 minutes.
 
-My open-source work focuses on PyTorch compilation, GPU kernels, and memory management for LLM (large language model) inference.
+My open-source work on LLM (large language model) inference covers distributed execution, GPU kernels, memory management, and PyTorch compilation.
 
 ## Selected open-source contributions
 
-### Decoding and attention
+### Distributed inference and decoding
+
+- **[vLLM #74741](https://github.com/vllm-project/vllm/pull/74741)** · Fixed a stall in pipeline-parallel n-gram speculative decoding with structured output. Posted deferred NCCL (NVIDIA Collective Communications Library) receives when fetching draft tokens so the final pipeline stage could complete its broadcast. On four H100s, a reconstructed Qwen3.6-35B-A3B workload timed out before the fix and completed five rounds afterward.
 
 - **[SGLang #51216](https://github.com/sgl-project/sglang/pull/51216)** · Fixed stale state in Qwen4 pipeline-parallel speculative decoding by indexing intermediate states by request in the fused Triton kernel. On four B200 GPUs across four pipeline stages, Qwen3.8-Flash-Next-NVFP4 matched the unfused implementation’s GSM8K accuracy (97.5% on 1,319 questions). At eight concurrent requests, median output throughput was 4.2% higher than with the initial fused patch.
 
@@ -36,6 +38,6 @@ My open-source work focuses on PyTorch compilation, GPU kernels, and memory mana
 
 - **[TensorRT-LLM #22742](https://github.com/NVIDIA/TensorRT-LLM/pull/22742)** · Tracked prefix replay lengths per request to fix sampling and context logits in mixed batches. On one B200, the initial fix reduced the maximum absolute context-logit error from 4.45 to zero on a small, randomly initialized DeepSeek-V4.1 model.
 
-- **[NVIDIA Dynamo #19358](https://github.com/ai-dynamo/dynamo/pull/19358)** · Updated Dynamo’s Rust model loader to save weights streamed by ModelExpress in the Hugging Face cache. Across 14 tests, fresh processes reused default-revision snapshots after ModelExpress shut down without making any IPv4 or IPv6 network calls.
+- **[NVIDIA Dynamo #19358](https://github.com/ai-dynamo/dynamo/pull/19358)** · Updated Dynamo’s Rust model loader to save weights streamed by ModelExpress in the Hugging Face cache. In 16 independent process pairs, the second process reused the default-revision snapshot after ModelExpress shut down. Network traces showed no IPv4 or IPv6 traffic from those clients.
 
 [All pull requests](https://github.com/search?q=is%3Apr+author%3ASuper262&type=pullrequests) · [LinkedIn](https://www.linkedin.com/in/fengweiz/)
