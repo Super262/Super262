@@ -39,11 +39,11 @@ Built an opt-in NVFP4 MoE (mixture of experts) backend for MiniMax on Blackwell 
 <details>
 <summary><strong>Distributed serving and model loading</strong> · vLLM, SGLang, llm-d, NVIDIA Dynamo</summary>
 
-- **[vLLM #77616](https://github.com/vllm-project/vllm/pull/77616)** · Replaced fixed spin limits with GPU timers in CUDA and CuTe DSL so a slow peer would not trigger a premature timeout during decode context parallelism. With a 60 s peer delay and a 120 s timeout, both ranks returned correct results during CUDA Graph replay on two B200s.
+- **[vLLM #77616](https://github.com/vllm-project/vllm/pull/77616)** · Replaced fixed spin limits with GPU timers in CUDA and CuTe DSL to prevent false timeouts in decode context parallelism. With a 60 s peer delay and a 120 s timeout on two B200s, CUDA Graph replay failed with CUDA error 719 before the fix. After the fix, both ranks returned the expected result.
 - **[SGLang #51216](https://github.com/sgl-project/sglang/pull/51216)** · Fixed stale state in pipeline-parallel speculative decoding by indexing fused Triton writes by request. On four B200s, Qwen3.8-Flash-Next-NVFP4 matched unfused GSM8K accuracy at 97.5% on 1,319 questions. With eight concurrent requests, median output throughput rose 4.2% over the initial fused patch.
 - **[SGLang #51433](https://github.com/sgl-project/sglang/pull/51433)** · Processed eligible prefill results before scheduling the next batch after idle periods. Median first-request latency fell from 119.76 to 86.02 ms on one MI325X with Qwen3-30B-A3B BF16. Each of six rounds used four concurrent 4,096-token prompts and one non-streamed output token per request.
 - **[llm-d #627](https://github.com/llm-d/llm-d-async/pull/627)** · Fixed a quota leak when Redis reserved a slot but the client received an error. Guarding rollback with the original request token kept retries from releasing other requests’ slots in three-node Redis tests.
-- **[NVIDIA Dynamo #19358](https://github.com/ai-dynamo/dynamo/pull/19358)** · Serialized writes to the Hugging Face cache in Rust to protect streamed model weights during updates. In 16 tests, fresh clients loaded the default revision offline after ModelExpress shut down.
+- **[NVIDIA Dynamo #19358](https://github.com/ai-dynamo/dynamo/pull/19358)** · Serialized writes to the Hugging Face cache in Rust so new processes could reuse streamed model weights. In 16 independent process pairs, the second process loaded the default revision with zero IPv4 or IPv6 traffic after ModelExpress shut down.
 
 </details>
 
@@ -60,7 +60,7 @@ Built an opt-in NVFP4 MoE (mixture of experts) backend for MiniMax on Blackwell 
 <details>
 <summary><strong>Memory and cache management</strong> · vLLM, KVCR, LMCache, llama.cpp, TensorRT-LLM</summary>
 
-- **[vLLM #68138](https://github.com/vllm-project/vllm/pull/68138)** · Reserved FlashInfer’s all-reduce buffer before sizing the KV cache to prevent CUDA Graph capture failures. With a cold tuning cache, rank 0 had overestimated the KV budget by 1.57 GiB. Qwen3-8B completed capture and generated 32 tokens on four RTX PRO 6000 GPUs at a 98% GPU memory budget with cold and warm tuning caches.
+- **[vLLM #68138](https://github.com/vllm-project/vllm/pull/68138)** · Reserved FlashInfer’s PCIe all-reduce buffer before sizing the KV cache to prevent out-of-memory errors during CUDA Graph capture. With a cold tuning cache, this corrected a 1.57 GiB overestimate in rank 0’s KV cache budget. Qwen3-8B completed capture and generated 32 tokens with both cold and warm tuning caches on four RTX PRO 6000 GPUs at a 98% memory budget.
 - **[KVCR #282](https://github.com/ai-dynamo/kvcr/pull/282)** · Extended KV cache invalidation to disk. New reads miss immediately, existing readers keep their slots until they finish, and in-flight spills cannot restore stale copies. Tested on CPU with NIXL’s POSIX backend.
 - **[LMCache #6551](https://github.com/LMCache/LMCache/pull/6551)** · Reordered LRU (least recently used) updates after KV prefetch to favor earlier chunks. With space for four of eight objects, reusable prefix coverage rose from 0% to 50% in both groups (two of four chunks each).
 - **[llama.cpp #32758](https://github.com/ggml-org/llama.cpp/pull/32758)** · Added opt-in Linux huge pages for cache saves. Mean minor page faults per server request fell 98.2% versus regular pages on one H100 with Qwen3.8-27B `Q4_K_M`, 16 clients and 256 requests per setting.
