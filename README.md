@@ -2,7 +2,7 @@
 
 I build database kernel features in C and C++ at Oracle. I led the design of event-driven transaction log skipping for clusters with 800+ tenant databases. In benchmarks, it cut change data capture lag from 30 minutes to under 10.
 
-My open-source work spans [distributed quota management in llm-d](https://github.com/llm-d/llm-d-async/pull/627), [CUDA kernels in TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM/pull/23011), and [GPU memory pools in PyTorch](https://github.com/pytorch/pytorch/pull/207433).
+I contribute to open-source LLM inference and ML systems, including [distributed quota management in llm-d](https://github.com/llm-d/llm-d-async/pull/627), [CUDA kernels in TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM/pull/23011), and [GPU memory pools in PyTorch](https://github.com/pytorch/pytorch/pull/207433).
 
 [LinkedIn](https://www.linkedin.com/in/fengweiz/) · [All pull requests](https://github.com/search?q=is%3Apr+author%3ASuper262&type=pullrequests)
 
@@ -14,7 +14,7 @@ Routed dense pages in mixed BF16/FP8 KV (key-value) caches to AMD’s native pag
 
 **[SMG #14804](https://github.com/smg-project/smg/pull/14804) · Scheduling for disaggregated inference**
 
-Moved preemption scans off the request thread in SMG’s Rust scheduler and prevented stale evictions after leader changes. When first-fit preemption failed, **median enqueue time fell 83% (8.23 to 1.39 µs)** in a CPU microbenchmark with 512 simulated prefill workers. Including one background poll on the same thread increased combined time by 4.6%.
+Moved O(N) preemption scans off the request thread in SMG’s Rust scheduler and prevented stale evictions after leader changes. When first-fit preemption failed, **median placement decision time fell 83% (8.23 to 1.39 µs)** in a CPU microbenchmark with 512 simulated prefill workers. Including one background poll on the same thread increased combined time by 4.6%.
 
 **[SGLang #61868](https://github.com/sgl-project/sglang/pull/61868) · Fixing a Triton attention regression on A100**
 
@@ -22,7 +22,7 @@ Traced a long-context slowdown to register spills after a compiler upgrade. Redu
 
 **[SGLang #49795](https://github.com/sgl-project/sglang/pull/49795) · NVFP4 MoE inference on NVIDIA Blackwell**
 
-Built an opt-in MoE backend for MiniMax on SM12x GPUs. Repacked NVFP4 weights and scales for FlashInfer cuTile and profiled registers and shared memory with CUPTI. Splitting one 16,384-token call into two 8,192-token calls **cut peak additional GPU memory by 36%** in a cold 128-expert layer test on one RTX PRO 6000.
+Built an opt-in MoE backend for MiniMax on SM12x GPUs. Repacked NVFP4 weights and scales for FlashInfer cuTile and profiled registers and shared memory with CUPTI. Splitting one 16,384-token call into two 8,192-token calls **cut peak additional GPU memory by 36%** in a cold 128-expert layer test on one RTX PRO 6000. MiniMax-M3.1-Flash also completed 512 requests on four RTX PRO 6000 GPUs.
 
 **[vLLM #74741](https://github.com/vllm-project/vllm/pull/74741) · Deadlock prevention in speculative decoding**
 
@@ -30,7 +30,7 @@ Resolved a pipeline deadlock by posting deferred NCCL (NVIDIA Collective Communi
 
 **[KVCR #280](https://github.com/ai-dynamo/kvcr/pull/280) · KV cache expiry across failover**
 
-Implemented idle eviction across DRAM and disk while protecting active KV transfers. Replaying pending renewals preserved deadlines extended by UCX peer reads in **all eight failover tests** on [revision a93d1f0](https://github.com/Super262/kvcr/commit/a93d1f03c9fe9b767c77f11e3f919d62e2306c29). Each of 300 stress cycles reclaimed all three slots (38,400 renewals total).
+Implemented idle eviction across DRAM and disk while protecting active KV transfers. Replayed pending renewals before eviction during failover. Replacement workers honored deadlines extended by UCX peer reads in **all eight failover tests** on [revision a93d1f0](https://github.com/Super262/kvcr/commit/a93d1f03c9fe9b767c77f11e3f919d62e2306c29). Each of 300 stress cycles reclaimed all three slots (38,400 renewals total).
 
 ## More contributions
 
