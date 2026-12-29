@@ -1,10 +1,10 @@
 # Fengwei Zhang
 
-**Database Kernel Engineer at Oracle | ML Systems & AI Infrastructure**
+**Database Kernel Engineer at Oracle | Distributed LLM Inference & ML Systems**
 
-I build CDC (change data capture) features in C and C++ for the Oracle Database kernel. I led the design of an event-driven system that skips transaction logs on nodes where the target database is closed. For clusters with 800+ tenant databases, this cut benchmark capture lag from 30 minutes to under 10.
+I build database kernel features at Oracle in C and C++, focusing on change data capture, distributed systems, and performance optimization. I led the design of event-driven transaction log skipping for clusters with 800+ tenant databases, cutting benchmark capture lag from 30 minutes to under 10 minutes.
 
-My open-source work focuses on LLM (large language model) inference, from GPU kernels and PyTorch compilation to request scheduling and distributed serving.
+I contribute to open-source ML systems, including vLLM, SGLang, PyTorch, NVIDIA TensorRT-LLM, and Dynamo. My work spans distributed inference, GPU kernels, memory management, and request scheduling.
 
 [LinkedIn](https://www.linkedin.com/in/fengweiz/) · [All pull requests](https://github.com/search?q=is%3Apr+author%3ASuper262&type=pullrequests)
 
@@ -16,19 +16,19 @@ Routed dense pages in mixed BF16/FP8 KV (key-value) caches to AMD’s native pag
 
 **[SMG #14804](https://github.com/smg-project/smg/pull/14804) · Scheduling for disaggregated inference**
 
-Moved prefill/decode preemption scans off the request thread in the Rust scheduler for SMG (Shepherd Model Gateway). Prevented stale eviction attempts after a leader change. With 512 simulated prefill workers, **median time to queue a request fell from 8.23 to 1.39 µs** when first-fit preemption failed. In the same CPU microbenchmark, including one background poll raised combined time by 4.6%.
+Moved preemption scans off the request thread in the Rust scheduler for SMG (Shepherd Model Gateway) and prevented stale evictions after a leader change. In a CPU microbenchmark with 512 simulated prefill workers, **median time to queue a request fell 83%, from 8.23 to 1.39 µs**, when first-fit preemption failed. Including one subsequent background poll on the same thread increased the combined time by 4.6%.
 
 **[SGLang #61868](https://github.com/sgl-project/sglang/pull/61868) · Triton attention on NVIDIA A100**
 
 Traced a long-context slowdown to register spills after a compiler upgrade. Reduced the query tile from 128 to 32 rows and the warp count from eight to four. With ptxas 13.4.59, **median time to first token fell from 24.78 to 4.18 s** on one A100 (Inkling-2-Mini, three 32K-token prompts, concurrency 1).
 
-**[KVCR #280](https://github.com/ai-dynamo/kvcr/pull/280) · KV cache expiry across failover**
-
-Built a policy to expire idle KV blocks in DRAM and on disk while protecting active transfers. Replayed pending renewals before eviction so replacement workers honored deadlines extended by UCX peer reads. On [the tested revision](https://github.com/Super262/kvcr/commit/a93d1f03c9fe9b767c77f11e3f919d62e2306c29), **all eight failover cases preserved the renewed deadline**. Each of 300 stress cycles reclaimed all three slots after 128 renewals, for 38,400 renewals in total.
-
 **[vLLM #74741](https://github.com/vllm-project/vllm/pull/74741) · Deadlock prevention in speculative decoding**
 
 Resolved a pipeline deadlock by posting deferred NCCL (NVIDIA Collective Communications Library) receives while fetching draft tokens. In an [independent n-gram replay](https://github.com/vllm-project/vllm/issues/74711#issuecomment-7828088720) on four H200s, a workload that stalled after 15 of 46 requests **completed all 46 requests** in each of three runs.
+
+**[KVCR #280](https://github.com/ai-dynamo/kvcr/pull/280) · KV cache expiry across failover**
+
+Built a policy to expire idle KV blocks in DRAM and on disk while protecting active transfers. Replayed pending renewals before eviction so replacement workers honored deadlines extended by UCX peer reads. On [the tested revision](https://github.com/Super262/kvcr/commit/a93d1f03c9fe9b767c77f11e3f919d62e2306c29), **all eight failover cases preserved the renewed deadline**. Each of 300 stress cycles reclaimed all three slots after 128 renewals, for 38,400 renewals in total.
 
 **[SGLang #49795](https://github.com/sgl-project/sglang/pull/49795) · Lower memory use for quantized experts**
 
